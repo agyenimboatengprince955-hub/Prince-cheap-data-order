@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prince Data - Order Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #FFD700;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #FFC107;
+        }
+
+        .header h1 {
+            color: #1a1a2e;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #FFD700;
+        }
+
+        select {
+            cursor: pointer;
+            background: white;
+        }
+
+        .price-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid #FFD700;
+        }
+
+        .price-display .label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .price-display .amount {
+            color: #FF6B35;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            color: #0f3460;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .payment-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #FFD700;
+        }
+
+        .payment-details p {
+            margin: 15px 0;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .payment-details strong {
+            color: #0f3460;
+            font-size: 1.2em;
+        }
+
+        .momo-number {
+            background: #FFD700;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin: 10px 0;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #20BA5A;
+        }
+
+        .close-btn {
+            background: #666;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 1em;
+        }
+
+        .close-btn:hover {
+            background: #555;
+        }
+
+        .network-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .network-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .badge-mtn {
+            background: #FFEB3B;
+            color: #1a1a2e;
+        }
+
+        .badge-telecel {
+            background: #FF5252;
+            color: white;
+        }
+
+        .badge-airtel {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+
+        .info-box p {
+            color: #0d47a1;
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .modal-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👑 PRINCE DATA</h1>
+            <p>Premium Data Bundles</p>
+            <div class="network-badges">
+                <span class="network-badge badge-mtn">MTN</span>
+                <span class="network-badge badge-telecel">TELECEL</span>
+                <span class="network-badge badge-airtel">AIRTELTIGO</span>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="network">📡 Select Network</label>
+                    <select id="network" name="network" required>
+                        <option value="">-- Choose Network --</option>
+                        <option value="MTN">MTN</option>
+                        <option value="Telecel">Telecel</option>
+                        <option value="AirtelTigo">AirtelTigo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="package">📦 Select Data Package</label>
+                    <select id="package" name="package" required>
+                        <option value="">-- Choose Package --</option>
+                        <option value="1GB" data-price="5.50">1GB - GH₵5.50</option>
+                        <option value="2GB" data-price="11.50">2GB - GH₵11.50</option>
+                        <option value="3GB" data-price="20.01">3GB - GH₵20.01</option>
+                        <option value="5GB" data-price="35.19">5GB - GH₵35.19</option>
+                        <option value="6GB" data-price="39.33">6GB - GH₵39.33</option>
+                        <option value="8GB" data-price="58.65">8GB - GH₵58.65</option>
+                        <option value="10GB" data-price="64.17">10GB - GH₵64.17</option>
+                        <option value="15GB" data-price="90.39">15GB - GH₵90.39</option>
+                        <option value="20GB" data-price="117.99">20GB - GH₵117.99</option>
+                        <option value="25GB" data-price="168.36">25GB - GH₵168.36</option>
+                        <option value="40GB" data-price="269.10">40GB - GH₵269.10</option>
+                        <option value="50GB" data-price="331.20">50GB - GH₵331.20</option>
+                    </select>
+                </div>
+
+                <div class="price-display" id="priceDisplay" style="display: none;">
+                    <div class="label">Total Amount to Pay:</div>
+                    <div class="amount" id="priceAmount">GH₵0.00</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">👤 Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">📱 Phone Number (to receive data)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g., 0241234567" required pattern="[0-9]{10}">
+                </div>
+
+                <div class="info-box">
+                    <p>✓ Fast delivery within 5 minutes</p>
+                    <p>✓ 24/7 customer service</p>
+                    <p>✓ Instant activation</p>
+                </div>
+
+                <button type="submit" class="submit-btn">Place Order 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="modal-content">
+            <h2>💳 Complete Your Payment</h2>
+            
+            <div class="payment-details">
+                <p><strong>Order Summary:</strong></p>
+                <p id="orderSummary"></p>
+                
+                <p style="margin-top: 20px;"><strong>Send Mobile Money to:</strong></p>
+                <div class="momo-number">0548820159</div>
+                <p style="font-size: 0.9em; color: #666;">or</p>
+                <div class="momo-number">0599380627</div>
+                
+                <p style="margin-top: 20px;"><strong>Amount:</strong></p>
+                <p style="font-size: 1.8em; color: #FF6B35; font-weight: bold;" id="finalAmount">GH₵0.00</p>
+            </div>
+
+            <p style="margin: 20px 0; color: #666;">After payment, contact us on WhatsApp to confirm:</p>
+            
+            <div>
+                <a href="#" class="whatsapp-btn" id="whatsappBtn1">📱 WhatsApp: 0548820159</a>
+                <a href="#" class="whatsapp-btn" id="whatsappBtn2">📱 WhatsApp: 0599380627</a>
+            </div>
+
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const packageSelect = document.getElementById('package');
+        const priceDisplay = document.getElementById('priceDisplay');
+        const priceAmount = document.getElementById('priceAmount');
+        const orderForm = document.getElementById('orderForm');
+        const paymentModal = document.getElementById('paymentModal');
+
+        // Update price when package is selected
+        packageSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const price = selectedOption.getAttribute('data-price');
+            
+            if (price) {
+                priceDisplay.style.display = 'block';
+                priceAmount.textContent = 'GH₵' + price;
+            } else {
+                priceDisplay.style.display = 'none';
+            }
+        });
+
+        // Handle form submission
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const network = document.getElementById('network').value;
+            const packageValue = document.getElementById('package').value;
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const price = packageSelect.options[packageSelect.selectedIndex].getAttribute('data-price');
+
+            // Display order summary
+            document.getElementById('orderSummary').innerHTML = `
+                <strong>${packageValue}</strong> for <strong>${network}</strong><br>
+                Phone: <strong>${phone}</strong><br>
+                Name: <strong>${name}</strong>
+            `;
+            document.getElementById('finalAmount').textContent = 'GH₵' + price;
+
+            // Create WhatsApp message
+            const message = `Hi Prince Data! I want to order:
+- Package: ${packageValue}
+- Network: ${network}
+- Phone Number: ${phone}
+- Name: ${name}
+- Amount: GH₵${price}
+
+I have made the payment. Please activate my data. Thank you!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            document.getElementById('whatsappBtn1').href = `https://wa.me/233548820159?text=${encodedMessage}`;
+            document.getElementById('whatsappBtn2').href = `https://wa.me/233599380627?text=${encodedMessage}`;
+
+            // Show payment modal
+            paymentModal.style.display = 'flex';
+        });
+
+        function closeModal() {
+            paymentModal.style.display = 'none';
+            orderForm.reset();
+            priceDisplay.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        paymentModal.addEventListener('click', function(e) {
+            if (e.target === paymentModal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
